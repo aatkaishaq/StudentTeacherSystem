@@ -52,7 +52,7 @@ void allocateStudentMemory(int initialsize = 5) {
     StudentName = new char*[StudentCapacity];
     StudentMarks = new float[StudentCapacity];
     for (int i = 0; i < StudentCapacity; ++i) {
-        StudentName[i] = new char[100];       // reserve space for names
+        StudentName[i] = new char[100];
         StudentName[i][0] = '\0';
         StudentMarks[i] = 0.0f;
         StudentID[i] = 0;
@@ -93,7 +93,7 @@ void resizeStudentArray() {
         }
     }
 
-    // free old
+    
     for (int i = 0; i < StudentCapacity; ++i) delete[] StudentName[i];
     delete[] StudentName;
     delete[] StudentID;
@@ -161,7 +161,7 @@ void FreeAllArrays() {
     TeacherCount = TeacherCapacity = 0;
 }
 
-
+// student functions
 void add() {
     if (StudentCount == StudentCapacity) {
         cout << "Student array full, resizing...\n";
@@ -170,7 +170,7 @@ void add() {
 
     cout << "Enter Student ID: ";
     cin >> StudentID[StudentCount];
-    cin.ignore(); // clear newline
+    cin.ignore(); 
     cout << "Enter Student Name: ";
     string temp; getline(cin, temp);
 
@@ -223,8 +223,8 @@ void update() {
             found = true;
             cin.ignore();
             cout << "Enter new name: ";
-            string temp; getline(cin, temp);
-            // replace
+            string temp; 
+            getline(cin, temp);
             copyStr(StudentName[i], temp.c_str());
             cout << "Enter new marks: ";
             cin >> StudentMarks[i];
@@ -241,7 +241,6 @@ void deleteStu() {
     for (int i = 0; i < StudentCount; ++i) {
         if (StudentID[i] == id) {
             found = true;
-            // shift left
             for (int j = i; j < StudentCount - 1; ++j) {
                 StudentID[j] = StudentID[j+1];
                 copyStr(StudentName[j], StudentName[j+1]);
@@ -348,7 +347,7 @@ void readStudentsFromBinary() {
     cout << "Students read from Students.bin\n";
 }
 
-// ----------------------- TEACHER FUNCTIONS ------------------------
+// teacher functions
 void addTeachers() {
     if (TeacherCount == TeacherCapacity) {
         cout << "Teacher array full, resizing...\n";
@@ -383,7 +382,7 @@ void displayTeacherByID() {
 void displayAllTeachers() {
     if (TeacherCount == 0) { cout << "No Teachers Found.\n"; return; }
     for (int i = 0; i < TeacherCount; ++i) {
-        cout << "------------------\n";
+        cout << "\n";
         cout << "ID: " << TeacherID[i] << "\nName: " << TeacherName[i] << "\nSubject: " << TeacherSubject[i] << endl;
     }
 }
